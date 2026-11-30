@@ -206,6 +206,14 @@ dialog[open] { animation: fade .35s ease both; }
 .lb { position: fixed; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: var(--pad) var(--gut); background: var(--bg); cursor: zoom-out; animation: fade .3s ease both; }
 .lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .lbn { position: fixed; bottom: max(16px, env(safe-area-inset-bottom, 0px)); right: max(var(--gut), env(safe-area-inset-right, 0px)); font-size: .8rem; font-variant-numeric: tabular-nums; }
+/* desktop: the whole grid fits the window, no scrolling */
+@media (min-width: 901px) {
+  .jwrap { display: flex; flex-direction: column; overflow: hidden; padding-top: 56px; padding-bottom: 14px; }
+  .jgrid { flex: 1; min-height: 0; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .t { aspect-ratio: auto; min-height: 0; }
+  .jfoot { margin-top: 10px; align-items: center; }
+  .jfoot .next { display: flex; align-items: baseline; gap: .6em; font-size: 1rem; letter-spacing: 0; margin-left: 0; }
+}
 @media (max-width: 900px) { .jgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t.title { grid-column: 1 / -1; aspect-ratio: auto; min-height: 220px; } }
 @media (max-width: 560px) { .jgrid { grid-template-columns: minmax(0, 1fr); } .jfoot { flex-direction: column; align-items: start; } }
 @media (prefers-reduced-motion: reduce) { .t, .lb { animation: none; } .ph img { transition: none; } }
