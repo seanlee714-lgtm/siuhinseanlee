@@ -405,25 +405,27 @@
   </div>
 </dialog>
 
-<dialog class="proj" id="p-photo" aria-label="Visual Journal">
+<dialog class="proj journal" id="p-photo" aria-label="Visual Journal">
   <button class="close" type="button">Close ×</button>
-  <div class="count" aria-hidden="true"><span class="n">01</span> / 10</div>
-  <div class="deck" tabindex="-1">
-    <section class="s intro">
-      <h2 class="b">Visual Journal</h2>
-      <span class="b dim">Personal work</span>
-      <div class="b copy"><p class="goal lead">An exploration of the world through my own perspective. Capturing fragments of everyday life and unfamiliar surroundings.</p></div>
-    </section>
-    <section class="s"><img class="b" src="media/pg-01.jpg" alt="A field at dusk with autumn trees under a fading sky" loading="lazy" width="2400" height="1159"></section>
-    <section class="s"><img class="b" src="media/pg-02.jpg" alt="Fog rolling over the hills above a dry meadow and a dirt road" loading="lazy" width="2400" height="1205"></section>
-    <section class="s"><img class="b" src="media/pg-03.jpg" alt="A neon steakhouse sign at night as a red car blurs past" loading="lazy" width="2400" height="1522"></section>
-    <section class="s"><img class="b" src="media/pg-04.jpg" alt="A new redwood fence at dusk with an office chair and a wheelbarrow" loading="lazy" width="2400" height="1463"></section>
-    <section class="s"><img class="b" src="media/pg-05.jpg" alt="A street band on the corner of Royal Street, New Orleans" loading="lazy" width="2400" height="1604"></section>
-    <section class="s"><img class="b" src="media/pg-06.jpg" alt="A sousaphone player in a blue beanie on a New Orleans street corner at night" loading="lazy" width="1179" height="864"></section>
-    <section class="s"><img class="b" src="media/pg-07.jpg" alt="A man reading on a sunlit French Quarter sidewalk beneath an iron balcony" loading="lazy" width="1179" height="692"></section>
-    <section class="s"><img class="b" src="media/pg-08.jpg" alt="A graffiti-covered white van on a brick-lined New York street" loading="lazy" width="2400" height="1800"></section>
-    <section class="s end"><button class="next b" type="button" data-go="work"><span class="dim">See the work</span>Work →</button></section>
+  <div class="jwrap" tabindex="-1">
+    <div class="jgrid">
+      <div class="t title" style="--i:0">
+        <span class="dim">Personal work</span>
+        <h2>Visual Journal</h2>
+        <p>An exploration of the world through my own perspective. Capturing fragments of everyday life and unfamiliar surroundings.</p>
+      </div>
+      <button class="t ph" type="button" style="--i:1" aria-label="View photo 01: A field at dusk with autumn trees under a fading sky"><img src="media/pg-01.jpg" alt="A field at dusk with autumn trees under a fading sky" loading="lazy" width="2400" height="1159"><span class="tn">01</span></button>
+      <button class="t ph" type="button" style="--i:2" aria-label="View photo 02: Fog rolling over the hills above a dry meadow and a dirt road"><img src="media/pg-02.jpg" alt="Fog rolling over the hills above a dry meadow and a dirt road" loading="lazy" width="2400" height="1205"><span class="tn">02</span></button>
+      <button class="t ph" type="button" style="--i:3" aria-label="View photo 03: A neon steakhouse sign at night as a red car blurs past"><img src="media/pg-03.jpg" alt="A neon steakhouse sign at night as a red car blurs past" loading="lazy" width="2400" height="1522"><span class="tn">03</span></button>
+      <button class="t ph" type="button" style="--i:4" aria-label="View photo 04: A new redwood fence at dusk with an office chair and a wheelbarrow"><img src="media/pg-04.jpg" alt="A new redwood fence at dusk with an office chair and a wheelbarrow" loading="lazy" width="2400" height="1463"><span class="tn">04</span></button>
+      <button class="t ph" type="button" style="--i:5" aria-label="View photo 05: A street band on the corner of Royal Street, New Orleans"><img src="media/pg-05.jpg" alt="A street band on the corner of Royal Street, New Orleans" loading="lazy" width="2400" height="1604"><span class="tn">05</span></button>
+      <button class="t ph" type="button" style="--i:6" aria-label="View photo 06: A sousaphone player in a blue beanie on a New Orleans street corner at night"><img src="media/pg-06.jpg" alt="A sousaphone player in a blue beanie on a New Orleans street corner at night" loading="lazy" width="1179" height="864"><span class="tn">06</span></button>
+      <button class="t ph" type="button" style="--i:7" aria-label="View photo 07: A man reading on a sunlit French Quarter sidewalk beneath an iron balcony"><img src="media/pg-07.jpg" alt="A man reading on a sunlit French Quarter sidewalk beneath an iron balcony" loading="lazy" width="1179" height="692"><span class="tn">07</span></button>
+      <button class="t ph" type="button" style="--i:8" aria-label="View photo 08: A graffiti-covered white van on a brick-lined New York street"><img src="media/pg-08.jpg" alt="A graffiti-covered white van on a brick-lined New York street" loading="lazy" width="2400" height="1800"><span class="tn">08</span></button>
+    </div>
+    <footer class="jfoot"><span class="dim">08 photographs</span><button class="next" type="button" data-go="work"><span class="dim">See the work</span>Work →</button></footer>
   </div>
+  <div class="lb" hidden><img alt=""><span class="lbn dim"></span></div>
 </dialog>
 
 <script src="script.js"></script>

@@ -42,7 +42,7 @@
     if (!d) return;
     document.querySelectorAll("dialog[open]").forEach((o) => o.close());
     d.showModal();
-    const deck = d.querySelector(".deck"); deck.scrollTop = 0; deck.focus({ preventScroll: true });
+    const deck = d.querySelector(".deck, .jwrap"); deck.scrollTop = 0; deck.focus({ preventScroll: true });
     peek?.classList.remove("on");
     history.replaceState(null, "", "#" + id.slice(2));
   }
@@ -56,6 +56,7 @@
     });
     // any scroll moves exactly one slide (a small flick no longer bounces back)
     const dk = d.querySelector(".deck");
+    if (!dk) return;
     let acc = 0, lockUntil = 0;
     dk.addEventListener("wheel", (e) => {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -76,6 +77,30 @@
       if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); deck.scrollBy({ top: -deck.clientHeight, behavior: reduce ? "auto" : "smooth" }); }
     });
   });
+
+  // visual journal: click a photo to see it whole; arrows step, click or Esc closes
+  const jd = document.getElementById("p-photo"), lb = jd?.querySelector(".lb");
+  if (lb) {
+    const phs = [...jd.querySelectorAll(".ph")], lbImg = lb.querySelector("img"), lbN = lb.querySelector(".lbn");
+    let at = -1;
+    const show = (i) => {
+      at = (i + phs.length) % phs.length;
+      const im = phs[at].querySelector("img");
+      lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
+      lbN.textContent = String(at + 1).padStart(2, "0") + " / " + String(phs.length).padStart(2, "0");
+      lb.hidden = false;
+    };
+    const hide = () => { if (at < 0) return; lb.hidden = true; phs[at].focus({ preventScroll: true }); at = -1; };
+    phs.forEach((b, i) => b.addEventListener("click", () => show(i)));
+    lb.addEventListener("click", hide);
+    jd.addEventListener("cancel", (e) => { if (at >= 0) { e.preventDefault(); hide(); } });
+    jd.addEventListener("keydown", (e) => {
+      if (at < 0) return;
+      if (["ArrowRight", "ArrowDown", " "].includes(e.key)) { e.preventDefault(); show(at + 1); }
+      if (["ArrowLeft", "ArrowUp"].includes(e.key)) { e.preventDefault(); show(at - 1); }
+    });
+    jd.addEventListener("close", () => { lb.hidden = true; at = -1; });
+  }
 
   // a slide builds when it is on screen; videos play only there; counter follows
   const io = new IntersectionObserver((entries) => {
@@ -124,12 +149,14 @@
       x = e.clientX; y = e.clientY;
       const host = document.querySelector("dialog[open]") || document.body;
       if (cur.parentNode !== host) host.append(cur);
-      const t = e.target.closest && e.target.closest(".opt, .reel, .close, .next");
+      const t = e.target.closest && e.target.closest(".opt, .reel, .close, .next, .ph, .lb");
       let label = "";
       if (t) {
         if (t.matches(".opt")) label = "Open";
         else if (t.matches(".reel")) label = t.querySelector("video").muted ? "Sound on" : "Sound off";
         else if (t.matches(".close")) label = "Close";
+        else if (t.matches(".ph")) label = "View";
+        else if (t.matches(".lb")) label = "Back";
         else label = "Next";
       }
       if (label) cur.textContent = label;
