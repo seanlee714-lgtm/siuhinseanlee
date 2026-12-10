@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 
 </head>
 <body>
@@ -44,7 +44,8 @@
         <div class="txt">
           <p class="why"><span class="k">Rethinking the way runners choose their shoes</span>Nike has slipped to third in running. This campaign wins runners back by teaching them to rotate shoes, through an invite-only weekend at UT Austin that creators turn into national content and $15M in rotation sales.</p>
           <div class="opts">
-          <button class="opt" type="button" data-open="p-nike"><span>Open the campaign</span><small>(39 pages)</small><i aria-hidden="true">→</i></button>
+          <button class="opt" type="button" data-open="p-nike"><span>Open the campaign</span><small>(33 pages)</small><i aria-hidden="true">→</i></button>
+          <button class="opt" type="button" data-open="p-nike-site"><span>Open the website</span><small>(prototype)</small><i aria-hidden="true">→</i></button>
           </div>
         </div>
         <img class="cov" src="media/nk-01.jpg" alt="" loading="lazy">
@@ -105,9 +106,14 @@
 </div>
 
 <!-- project pages: full-screen slides that build in -->
+<dialog class="proj site" id="p-nike-site" aria-label="Nike Campus website">
+  <div class="sitebar"><span>Nike Campus website</span><span class="dim">Concept prototype by Sean Lee. Not affiliated with Nike.</span><a class="u" href="nike-campus/" target="_blank" rel="noopener">Open in new tab ↗</a><button class="close" type="button">Close ×</button></div>
+  <iframe data-src="nike-campus/" title="Nike Campus website prototype"></iframe>
+</dialog>
+
 <dialog class="proj" id="p-nike" aria-label="Nike Campus">
   <button class="close" type="button">Close ×</button>
-  <div class="count" aria-hidden="true"><span class="n">01</span> / 42</div>
+  <div class="count" aria-hidden="true"><span class="n">01</span> / 36</div>
   <div class="deck" tabindex="-1">
     <section class="s intro">
       <h2 class="b">Nike Campus</h2>
@@ -166,12 +172,6 @@
     <section class="s"><img class="b" src="media/nk-31.jpg" alt="Nike Campus deck, page 31" loading="lazy" width="2560" height="1440"></section>
     <section class="s"><img class="b" src="media/nk-32.jpg" alt="Nike Campus deck, page 32" loading="lazy" width="2560" height="1440"></section>
     <section class="s"><img class="b" src="media/nk-33.jpg" alt="Nike Campus deck, page 33" loading="lazy" width="2560" height="1440"></section>
-    <section class="s"><img class="b" src="media/nk-34.jpg" alt="Nike Campus deck, page 34" loading="lazy" width="2560" height="1440"></section>
-    <section class="s"><img class="b" src="media/nk-35.jpg" alt="Nike Campus deck, page 35" loading="lazy" width="2560" height="1440"></section>
-    <section class="s"><img class="b" src="media/nk-36.jpg" alt="Nike Campus deck, page 36" loading="lazy" width="2560" height="1440"></section>
-    <section class="s"><img class="b" src="media/nk-37.jpg" alt="Nike Campus deck, page 37" loading="lazy" width="2560" height="1440"></section>
-    <section class="s"><img class="b" src="media/nk-38.jpg" alt="Nike Campus deck, page 38" loading="lazy" width="2560" height="1440"></section>
-    <section class="s"><img class="b" src="media/nk-39.jpg" alt="Nike Campus deck, page 39" loading="lazy" width="2560" height="1440"></section>
     <section class="s end"><button class="next b" type="button" data-next="p-david"><span class="dim">Next project</span>David Protein →</button></section>
   </div>
 </dialog>
@@ -459,6 +459,6 @@
   <div class="lb" hidden><img alt=""><span class="lbn dim"></span></div>
 </dialog>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

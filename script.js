@@ -42,7 +42,10 @@
     if (!d) return;
     document.querySelectorAll("dialog[open]").forEach((o) => o.close());
     d.showModal();
-    const deck = d.querySelector(".deck, .jwrap"); deck.scrollTop = 0; deck.focus({ preventScroll: true });
+    const fr = d.querySelector("iframe[data-src]");
+    if (fr && !fr.src) fr.src = fr.dataset.src;
+    const deck = d.querySelector(".deck, .jwrap");
+    if (deck) { deck.scrollTop = 0; deck.focus({ preventScroll: true }); }
     peek?.classList.remove("on");
     history.replaceState(null, "", "#" + id.slice(2));
   }
