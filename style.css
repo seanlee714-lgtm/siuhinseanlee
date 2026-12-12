@@ -1,13 +1,21 @@
 /* reset */
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
+/* PP Neue Montreal, everywhere */
+@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Thin.woff2") format("woff2");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Book.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-SemiBolditalic.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
 /* Home: info at the top, then a drum of project names that keeps turning.
    A project opens full screen as slides that build in one at a time. Dark only. */
 :root {
   --bg: #000000;
   --ink: #ededed;
   --dim: #8a8a8a;
-  --sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sans: "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --gut: clamp(16px, 1.6vw, 32px);
   --gap: clamp(8px, 0.8vw, 16px);
   --pad: clamp(56px, 7vh, 80px);
