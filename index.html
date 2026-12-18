@@ -10,34 +10,30 @@
 <meta property="og:type" content="website">
 
 <title>Sean Lee, Social &amp; Brand</title>
-<link rel="preload" href="fonts/PPNeueMontreal-Book.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/PPNeueMontreal-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PPNeueMontreal-Thin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* reset */
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
 /* PP Neue Montreal, everywhere */
 @font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Thin.woff2") format("woff2");font-weight:100;font-style:normal;font-display:swap}
-@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Book.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-SemiBolditalic.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap}
-@font-face{font-family:"PP Neue Montreal";src:url("fonts/PPNeueMontreal-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 
 /* Home: info at the top, then a drum of project names that keeps turning.
-   A project opens full screen as slides that build in one at a time. Dark only. */
+   A project opens full screen as slides that build in one at a time. White, black text, PP Neue Montreal Thin throughout. */
 :root {
-  --bg: #000000;
-  --ink: #ededed;
-  --dim: #8a8a8a;
+  --bg: #ffffff;
+  --ink: #000000;
+  --dim: #5c5c5c;
   --sans: "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --gut: clamp(16px, 1.6vw, 32px);
   --gap: clamp(8px, 0.8vw, 16px);
   --pad: clamp(56px, 7vh, 80px);
   --ease: cubic-bezier(.2,.7,.2,1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
+/* Thin everywhere: headings, bold, buttons and all */
+*, *::before, *::after { font-weight: 100 !important; }
 html, body { height: 100%; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: clamp(0.95rem, 1vw, 1.08rem); line-height: 1.3; -webkit-font-smoothing: antialiased; overflow: hidden; }
@@ -90,7 +86,7 @@ body.on-work .front { transform: translateY(-30%); opacity: 0; }
 /* work: cards that stack up over each other as you scroll */
 .stack { --hh: clamp(54px, 8.5vh, 88px); flex: 1; min-height: 0; margin: 16px calc(-1 * max(var(--gut), env(safe-area-inset-left, 0px))) calc(-1 * max(20px, env(safe-area-inset-bottom, 0px))); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
 .stack::-webkit-scrollbar { display: none; }
-.card { --n: 4; position: sticky; top: calc(var(--i) * var(--hh)); height: calc(100% - var(--i) * var(--hh)); min-height: 340px; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.35); overflow: hidden; }
+.card { --n: 4; position: sticky; top: calc(var(--i) * var(--hh)); height: calc(100% - var(--i) * var(--hh)); min-height: 340px; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.12); overflow: hidden; }
 .card { --hf: clamp(1.15rem, 2.7vw, 2.6rem); --nc: 3.2; }
 .head { flex: none; height: var(--hh); display: grid; grid-template-columns: calc(var(--nc) * 1em) minmax(0, 1fr) auto; align-items: center; gap: var(--gap); padding: 0 max(var(--gut), env(safe-area-inset-right, 0px)) 0 max(var(--gut), env(safe-area-inset-left, 0px)); font-size: var(--hf); line-height: 1; letter-spacing: -0.02em; width: 100%; }
 .head .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -213,9 +209,9 @@ dialog[open] { animation: fade .35s ease both; }
 .jwrap:focus { outline: none; }
 .jwrap::-webkit-scrollbar { display: none; }
 .jgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.t { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #111; border-radius: 4px; animation: rise .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.t { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #f2f2f2; border-radius: 4px; animation: rise .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-.t.title { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(16px, 1.6vw, 28px); background: #141414; }
+.t.title { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(16px, 1.6vw, 28px); background: #f2f2f2; }
 .t.title span { font-size: .8rem; }
 .t.title h2 { margin: auto 0 0; font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.8rem); line-height: .95; letter-spacing: -0.03em; margin-left: -0.05em; }
 .t.title p { margin: .9em 0 0; max-width: 30em; color: var(--dim); font-size: clamp(.82rem, .9vw, .95rem); line-height: 1.35; text-wrap: pretty; }
@@ -245,12 +241,12 @@ dialog[open] { animation: fade .35s ease both; }
 /* nike campus website: the prototype, full screen inside the portfolio */
 dialog.site { display: none; flex-direction: column; }
 dialog.site[open] { display: flex; }
-.sitebar { flex: none; display: flex; align-items: baseline; gap: 18px; padding: 14px max(var(--gut), env(safe-area-inset-right, 0px)) 12px; border-bottom: 1px solid #222; font-size: .85rem; }
+.sitebar { flex: none; display: flex; align-items: baseline; gap: 18px; padding: 14px max(var(--gut), env(safe-area-inset-right, 0px)) 12px; border-bottom: 1px solid #e2e2e2; font-size: .85rem; }
 .sitebar > span:first-child { color: var(--ink); }
 .sitebar .dim { font-size: .78rem; }
 .sitebar a { margin-left: auto; }
 .sitebar .close { position: static; mix-blend-mode: normal; }
-dialog.site iframe { flex: 1; width: 100%; border: 0; background: #0a0a0a; }
+dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 @media (max-width: 640px) { .sitebar { flex-wrap: wrap; row-gap: 4px; } .sitebar .dim { order: 3; flex-basis: 100%; } }
 </style>
 
