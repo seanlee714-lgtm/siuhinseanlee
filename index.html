@@ -88,7 +88,7 @@ body.on-work .front { transform: translateY(-30%); opacity: 0; }
 /* work: cards that stack up over each other as you scroll */
 .stack { --hh: clamp(54px, 8.5vh, 88px); flex: 1; min-height: 0; margin: 16px calc(-1 * max(var(--gut), env(safe-area-inset-left, 0px))) calc(-1 * max(20px, env(safe-area-inset-bottom, 0px))); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
 .stack::-webkit-scrollbar { display: none; }
-.card { --n: 4; position: sticky; top: calc(var(--i) * var(--hh)); height: calc(100% - var(--i) * var(--hh)); min-height: 340px; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.12); overflow: hidden; }
+.card { --n: 4; position: sticky; top: calc(var(--i) * var(--hh)); height: calc(100% - var(--i) * var(--hh)); min-height: 340px; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); border-radius: 16px 16px 0 0; border-top: 1px solid #e2e2e2; box-shadow: 0 -10px 30px rgba(0,0,0,.08); overflow: hidden; }
 .card { --hf: clamp(1.15rem, 2.7vw, 2.6rem); --nc: 3.2; }
 .head { flex: none; height: var(--hh); display: grid; grid-template-columns: calc(var(--nc) * 1em) minmax(0, 1fr) auto; align-items: center; gap: var(--gap); padding: 0 max(var(--gut), env(safe-area-inset-right, 0px)) 0 max(var(--gut), env(safe-area-inset-left, 0px)); font-size: var(--hf); line-height: 1; letter-spacing: -0.02em; width: 100%; }
 .head .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -275,7 +275,7 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   </header>
 
   <div class="stack" tabindex="-1">
-    <article class="card" style="--i:0;--bg:#c8a049;--fg:#111111">
+    <article class="card" style="--i:0;--bg:#ffffff;--fg:#000000">
       <button class="head" type="button"><span class="no">01</span><span class="nm">Nike Campus</span><span class="tg">Digital, Creative &amp; Brand activation</span></button>
       <div class="body">
         <div class="txt">
@@ -288,7 +288,7 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
         <img class="cov" src="media/nk-01.jpg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" style="--i:1;--bg:#0a0a09;--fg:#efeae0">
+    <article class="card" style="--i:1;--bg:#ffffff;--fg:#000000">
       <button class="head" type="button"><span class="no">02</span><span class="nm">David Protein</span><span class="tg">Consumer behavior strategy</span></button>
       <div class="body">
         <div class="txt">
@@ -300,7 +300,7 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
         <img class="cov" src="media/dv-01.jpg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" style="--i:2;--bg:#022545;--fg:#eeece0">
+    <article class="card" style="--i:2;--bg:#ffffff;--fg:#000000">
       <button class="head" type="button"><span class="no">03</span><span class="nm">Third Culture Kid Run Club</span><span class="tg">Campaigns &amp; Brand guideline</span></button>
       <div class="body">
         <div class="txt">
@@ -313,7 +313,7 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
         <img class="cov" src="media/rb-01.jpg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" style="--i:3;--bg:#7d1a35;--fg:#f5f2ed">
+    <article class="card" style="--i:3;--bg:#ffffff;--fg:#000000">
       <button class="head" type="button"><span class="no">04</span><span class="nm">College of Business &amp; Leadership</span><span class="tg">Campaigns &amp; Initiatives</span></button>
       <div class="body">
         <div class="txt">
@@ -326,7 +326,7 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
         <img class="cov" src="media/cv-01.jpg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" style="--i:4;--bg:#ebebeb;--fg:#0a0a0a">
+    <article class="card" style="--i:4;--bg:#ffffff;--fg:#000000">
       <button class="head" type="button"><span class="no">05</span><span class="nm">HANA Performance</span><span class="tg">Campaigns &amp; Brand guideline</span></button>
       <div class="body">
         <div class="txt">
