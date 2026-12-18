@@ -79,6 +79,30 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .k { display: block; font-size: .8rem; margin-bottom: .45em; color: var(--dim); }
 
+/* project opening slide: overview, role, success, then the idea */
+.s.case { justify-content: safe center; gap: clamp(16px, 2.4vh, 28px); }
+.case .eb { font-size: .78rem; letter-spacing: .08em; }
+.case h2 { font-size: clamp(2.2rem, 5.4vw, 5.6rem); }
+.case h3 { margin: 0 0 .7em; font-size: .8rem; color: var(--dim); letter-spacing: .02em; }
+.case .cols { width: 100%; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 72px); margin-top: clamp(4px, 1.5vh, 16px); font-size: clamp(.95rem, 1.05vw, 1.1rem); line-height: 1.4; }
+.case .cols p { margin: 0; max-width: 34em; text-wrap: pretty; }
+.case .cols p + p { margin-top: .7em; }
+.case ul { margin: 0; padding: 0; list-style: none; }
+.case .wins { display: grid; gap: 1em; }
+.case .wins b { display: block; font-size: clamp(1.8rem, 2.8vw, 3rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: .1em; }
+.case .wins span { color: var(--dim); }
+.case .sys { width: 100%; max-width: 46em; padding-top: clamp(12px, 2vh, 20px); border-top: 1px solid #e2e2e2; font-size: clamp(.95rem, 1.05vw, 1.1rem); line-height: 1.4; }
+.case .sys + .sys { border-top: 0; padding-top: 0; }
+.case .sys h3 { color: var(--ink); font-size: clamp(1.1rem, 1.5vw, 1.5rem); margin-bottom: .35em; }
+.case .sys p { margin: 0; text-wrap: pretty; }
+.case .note { margin: 0; font-size: .8rem; }
+@media (max-width: 760px) {
+  .s.case { justify-content: flex-start; padding-top: 64px; padding-bottom: 64px; }
+  .case .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 24px; }
+  .case .cols > div:first-child { grid-column: 1 / -1; }
+  .case .wins b { font-size: 1.6rem; }
+}
+
 /* project: full-screen slides */
 dialog { border: 0; padding: 0; margin: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; }
 dialog::backdrop { background: var(--bg); }
@@ -273,18 +297,16 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <button class="close" type="button">Close ×</button>
   <div class="count" aria-hidden="true"><span class="n">01</span> / 36</div>
   <div class="deck" tabindex="-1">
-    <section class="s intro">
+    <section class="s intro case">
+      <span class="b eb">NIKE · MASTER YOUR ROTATION</span>
       <h2 class="b">Nike Campus</h2>
-      <span class="b dim">Digital marketing, creative campaign and brand activation</span>
-      <div class="b copy"><p class="goal lead">Rethinking the way runners choose their shoes.</p></div>
-      <div class="b"><dl class="facts">
-          <dt>The challenge</dt><dd>Nike built modern running, but it has slipped to third in the category, overtaken by Brooks and then Hoka. Its rivals won by building run-club communities. Meanwhile, recreational runners are buying elite racing shoes like the Alphafly and Vaporfly and using one pair for every run, without understanding what each shoe is built for.</dd>
-          <dt>The insight</dt><dd><b>The best running shoe isn’t necessarily the fastest one.</b> Different runs demand different footwear, and asking one shoe to do everything costs runners comfort, performance and, over time, their legs.</dd>
-          <dt>The idea</dt><dd>Nike Campus: an invite-only pilot weekend at UT Austin. Nike personally invites eight local run clubs (1,500 runners) to test four shoes across four sessions, from an easy morning run to a track session and a progressive long run, so they feel the right shoe for each run.</dd>
-          <dt>The strategy</dt><dd>The event is small on purpose; its job is to produce content. Running creators turn one weekend in one of the fastest-growing US cities into national content. Nike boosts the best posts to runners across the country, and each creator gets their own code, so every sale can be traced back to the creator who drove it. SEO/AEO captures runners already asking “do I need different shoes?”, and HubSpot email/SMS turns interest into orders.</dd>
-          <dt>The objective</dt><dd>Shift runners from one pair to a rotation: $15M in rotation sales within 90 days on a $5M budget (75,000 orders, 3.0x return). The north-star metric is the share of orders that include more than one model, and the longer-term goal is to win back runners and community from Hoka and On.</dd>
-          <dt>Role</dt><dd>Concept project. Strategy, creative direction and channel plan, across a digital marketing plan, a creative campaign and a brand activation.</dd>
-        </dl></div>
+      <div class="b cols">
+        <div><h3>Overview</h3><p>Nike built modern running. Today it’s third, behind Brooks and Hoka, the brands that showed up for run clubs.</p><p>Most new runners train hard but run everything in one pair. Nobody told them shoes are built for different jobs.</p><p>Nike Campus fixes that in one weekend. Two days at UT Austin. Four sessions. A different shoe for every run.</p></div>
+        <div><h3>Our role</h3><ul><li>Strategy &amp; concept</li><li>Customer journey &amp; CRM</li><li>Channel planning</li><li>Creative direction</li><li>Measurement</li></ul></div>
+        <div><h3>Success <span class="dim">(goals)</span></h3><ul class="wins"><li><b>$15M</b><span>in rotation sales in 90 days</span></li><li><b>3.0x</b><span>target return</span></li></ul></div>
+      </div>
+      <div class="b sys"><h3>The System</h3><p>A sign-up gives every runner a Joint Health Score and a personal rotation. HubSpot nurture turns sign-ups into attendees. After the event, a pre-loaded Nike app cart and 15% off pair two. Forty creators, forty codes, so every sale has a source.</p></div>
+      <p class="b note dim">Concept pitch. Not made with or for Nike.</p>
     </section>
     <section class="s intro">
       <h2 class="b">The thinking</h2>
@@ -338,14 +360,16 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <button class="close" type="button">Close ×</button>
   <div class="count" aria-hidden="true"><span class="n">01</span> / 25</div>
   <div class="deck" tabindex="-1">
-    <section class="s intro">
+    <section class="s intro case">
+      <span class="b eb">DAVID PROTEIN · THE MACROS, PROVEN</span>
       <h2 class="b">David Protein</h2>
-      <span class="b dim">Consumer behavior strategy, class concept</span>
-      <div class="b copy"><p class="goal"><span class="k">Why this was made</span>Early 2026 brought David Protein a label lawsuit and a meme cycle. The suit was dropped, but the doubt stayed. The goal is to win back trust by proving the macros, then turn the bar into a daily habit.</p><p>The Macros, Proven is a consumer behavior strategy covering how buyers research a protein bar, the decision journey, three campaign pillars, persuasion and channels, and retention and ethics. A student concept for MKTG 303, not made with or for David.</p></div>
-      <div class="b"><dl class="facts">
-          <dt>Role</dt><dd>Consumer research, strategy and campaign concept.</dd>
-          <dt>What I did</dt><dd>Ran one buyer question through AI chat, Google, retail, social and Reddit, and ranked who buyers trust. Mapped the five-stage decision journey and the bias at each step. Built three campaign pillars, the persuasion and channel plan, and the post-purchase retention flow.</dd>
-        </dl></div>
+      <div class="b cols">
+        <div><h3>Overview</h3><p>Early 2026 brought David a label lawsuit and a meme cycle. The suit was dropped. The doubt stayed.</p><p>The goal: win back trust by proving the macros, then turn the bar into a daily habit.</p></div>
+        <div><h3>My role</h3><ul><li>Consumer research</li><li>Decision-journey mapping</li><li>Campaign strategy</li><li>Retention planning</li></ul></div>
+        <div><h3>Success <span class="dim">(scope)</span></h3><ul class="wins"><li><b>5</b><span>research channels: AI chat, Google, retail, social, Reddit</span></li><li><b>3</b><span>campaign pillars</span></li></ul></div>
+      </div>
+      <div class="b sys"><h3>Following the Buyer</h3><p>I ran one buyer question through every channel people actually use, then ranked who they trust. Then I mapped the five-stage decision journey and the bias at each step.</p></div>
+      <p class="b note dim">Class concept (MKTG 303). Not made with or for David.</p>
     </section>
     <section class="s intro">
       <h2 class="b">The thinking</h2>
@@ -389,14 +413,16 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <button class="close" type="button">Close ×</button>
   <div class="count" aria-hidden="true"><span class="n">01</span> / 08</div>
   <div class="deck" tabindex="-1">
-    <section class="s intro">
-      <h2 class="b">HANA Performance, Campaigns</h2>
-      <span class="b dim">Personal project / Brand film / Web</span>
-      <div class="b copy"><p class="goal"><span class="k">Why this was made</span>To bridge culture and today’s world of endurance sport, health and wellness. Everything is grounded in culture, from the brand strategy, to the creative work, to the philosophy of the drink itself: clean tea.</p><p>HANA is a Chinese-inspired tea sports hydration brand, built to tackle the problems we face as athletes in Asia: the cleanest hydration possible, without compromising on flavour or nutritional value. These are the brand films and campaign photography.</p></div>
-      <div class="b"><dl class="facts">
-          <dt>Role</dt><dd>Founder. A personal project, run as a hybrid branding consulting project. January 2026 to now.</dd>
-          <dt>What I did</dt><dd>Full market research into the sports nutrition industry, which shaped the brand positioning, core value pillars and creative strategy. A full brand guideline covering the logo, colour, type, illustration, packaging, social templates and website. 3D packaging concepts and campaign posters. Brand films shot on location, and the website for drop 001.</dd>
-        </dl></div>
+    <section class="s intro case">
+      <span class="b eb">HANA PERFORMANCE · CLEAN TEA FUEL <span class="dim">/ Campaigns</span></span>
+      <h2 class="b">HANA Performance</h2>
+      <div class="b cols">
+        <div><h3>Overview</h3><p>Endurance sport is becoming a daily habit across Asia. The fuel on the shelves isn’t built for it, and it isn’t built from our culture.</p><p>HANA is a tea-based endurance fuel made for training through heat and humidity, without compromising on flavor or nutrition.</p></div>
+        <div><h3>My role</h3><ul><li>Market research &amp; positioning</li><li>Brand strategy &amp; value pillars</li><li>Brand identity &amp; packaging</li><li>Film &amp; photography</li><li>Website</li></ul></div>
+        <div><h3>Success</h3><ul class="wins"><li><b>62</b><span>pages of brand guideline</span></li><li><b>5</b><span>brand films, shot on location</span></li></ul></div>
+      </div>
+      <div class="b sys"><h3>Built From Culture</h3><p>Every decision starts with tea, from the logo and color to the packaging and the philosophy of the drink itself. Minimal on the surface. Rooted underneath.</p></div>
+      <p class="b note dim">Personal project. January 2026 to present.</p>
     </section>
     <section class="s"><div class="reel b" style="aspect-ratio:1280/720"><video src="media/hana1.mp4" poster="media/hana1.jpg" muted loop playsinline preload="none" aria-label="Road run"></video><button class="snd" type="button">Sound off</button></div></section>
     <section class="s"><img class="b" src="media/hana-photo.jpg" alt="HANA campaign portrait in the woods" loading="lazy" style="aspect-ratio:1067/1600"></section>
@@ -412,10 +438,16 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <button class="close" type="button">Close ×</button>
   <div class="count" aria-hidden="true"><span class="n">01</span> / 64</div>
   <div class="deck" tabindex="-1">
-    <section class="s intro">
-      <h2 class="b">HANA Performance, Brand guideline</h2>
-      <span class="b dim">Brand guideline, 62 pages</span>
-      <div class="b copy"><p class="goal"><span class="k">Why this was made</span>To bridge culture and today’s world of endurance sport, health and wellness. Everything is grounded in culture, from the brand strategy, to the creative work, to the philosophy of the drink itself: clean tea.</p><p>The full brand guideline carries that through one system: logo, colour, type, illustration, packaging, social templates and the website.</p></div>
+    <section class="s intro case">
+      <span class="b eb">HANA PERFORMANCE · CLEAN TEA FUEL <span class="dim">/ Brand guideline</span></span>
+      <h2 class="b">HANA Performance</h2>
+      <div class="b cols">
+        <div><h3>Overview</h3><p>Endurance sport is becoming a daily habit across Asia. The fuel on the shelves isn’t built for it, and it isn’t built from our culture.</p><p>HANA is a tea-based endurance fuel made for training through heat and humidity, without compromising on flavor or nutrition.</p></div>
+        <div><h3>My role</h3><ul><li>Market research &amp; positioning</li><li>Brand strategy &amp; value pillars</li><li>Brand identity &amp; packaging</li><li>Film &amp; photography</li><li>Website</li></ul></div>
+        <div><h3>Success</h3><ul class="wins"><li><b>62</b><span>pages of brand guideline</span></li><li><b>5</b><span>brand films, shot on location</span></li></ul></div>
+      </div>
+      <div class="b sys"><h3>Built From Culture</h3><p>Every decision starts with tea, from the logo and color to the packaging and the philosophy of the drink itself. Minimal on the surface. Rooted underneath.</p></div>
+      <p class="b note dim">Personal project. January 2026 to present.</p>
     </section>
     <section class="s"><img class="b" src="media/hg-01.jpg" alt="HANA brand guideline, page 1" loading="lazy" width="1800" height="1014"></section>
     <section class="s"><img class="b" src="media/hg-02.jpg" alt="HANA brand guideline, page 2" loading="lazy" width="1800" height="1014"></section>
@@ -488,15 +520,17 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <button class="close" type="button">Close ×</button>
   <div class="count" aria-hidden="true"><span class="n">01</span> / 04</div>
   <div class="deck" tabindex="-1">
-    <section class="s intro">
-      <h2 class="b">TCK Run Club, Campaigns</h2>
-      <span class="b dim">Social media / Brand identity</span>
-      <div class="b copy"><p class="goal"><span class="k">Why this was made</span>To grow one international run club across 25+ cities and keep it feeling like one team, a home for Gen Z who grew up between cultures.</p><p>Third Culture Kid Run Club is the most international run club for Gen Z. Every Saturday, whichever city you are in, and open to everyone. These are the posters and social campaigns.</p></div>
-      <div class="b"><dl class="facts">
-          <dt>Role</dt><dd>Social Media and Brand Strategist, freelance and remote. July 2026 to now.</dd>
-          <dt>What I did</dt><dd>Brand strategy for one club across 25+ cities. Content planning, editing and scheduling. Run leads film their own city and I turn it into reels. I also wrote the rule book: colour, type, logo and a template for every post type, so every city looks like the same team.</dd>
-          <dt>Result</dt><dd>3.19M+ views and 7,300+ new followers in 90 days, taking the club past 11K followers. Reels I edited reached 1.22M+ views and 18.7K+ engagements in a single 30-day cycle.</dd>
-        </dl></div>
+    <section class="s intro case">
+      <span class="b eb">THIRD CULTURE KID RUN CLUB · ONE CLUB, 40+ CITIES <span class="dim">/ Campaigns</span></span>
+      <h2 class="b">Third Culture Kid Run Club</h2>
+      <div class="b cols">
+        <div><h3>Overview</h3><p>TCK is the most international run club for Gen Z who grew up between cultures. Every Saturday, in every city, open to everyone.</p><p>The challenge: grow across 40+ cities and still feel like one team.</p></div>
+        <div><h3>My role</h3><ul><li>Social &amp; brand strategy</li><li>Content planning</li><li>Video editing</li><li>Brand guidelines</li></ul></div>
+        <div><h3>Success</h3><ul class="wins"><li><b>3.19M+</b><span>views in 90 days</span></li><li><b>7,300+</b><span>new followers, taking the club past 11K</span></li></ul></div>
+      </div>
+      <div class="b sys"><h3>The Rule Book</h3><p>One look, one type system, and a template for every post type. City leads film their own runs. I turn them into reels that feel like the same team everywhere.</p></div>
+      <div class="b sys"><h3>What’s Next: POV: Third Culture Kid</h3><p>A mockumentary series built on the awkward moments every run club shares. Made to be sent to a friend.</p></div>
+      <p class="b note dim">Freelance, remote. July 2026 to present.</p>
     </section>
     <section class="s multi"><img class="b" src="media/tck-sea.webp" alt="RUN SEA poster" loading="lazy" style="aspect-ratio:1196/1528"><img class="b" src="media/tck-phl.webp" alt="Meet the PHL Leads" loading="lazy" style="aspect-ratio:552/738"></section>
     <section class="s multi"><div class="b tile half" role="img" aria-label="Weekly North America poster" style="background-image:url(media/tck-weekly.webp);background-position:0 0"></div><div class="b tile half" role="img" aria-label="Weekly Asia Pacific poster" style="background-image:url(media/tck-weekly.webp);background-position:100% 0"></div></section>
@@ -508,10 +542,17 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <button class="close" type="button">Close ×</button>
   <div class="count" aria-hidden="true"><span class="n">01</span> / 25</div>
   <div class="deck" tabindex="-1">
-    <section class="s intro">
-      <h2 class="b">TCK Run Club, Brand guideline</h2>
-      <span class="b dim">Brand guideline, 23 pages</span>
-      <div class="b copy"><p class="goal"><span class="k">Why this was made</span>To grow one international run club across 25+ cities and keep it feeling like one team, a home for Gen Z who grew up between cultures.</p><p>The rule book sets colour, type, logo and a template for every post type, so city leads can create on their own and every city still looks like the same team.</p></div>
+    <section class="s intro case">
+      <span class="b eb">THIRD CULTURE KID RUN CLUB · ONE CLUB, 40+ CITIES <span class="dim">/ Brand guideline</span></span>
+      <h2 class="b">Third Culture Kid Run Club</h2>
+      <div class="b cols">
+        <div><h3>Overview</h3><p>TCK is the most international run club for Gen Z who grew up between cultures. Every Saturday, in every city, open to everyone.</p><p>The challenge: grow across 40+ cities and still feel like one team.</p></div>
+        <div><h3>My role</h3><ul><li>Social &amp; brand strategy</li><li>Content planning</li><li>Video editing</li><li>Brand guidelines</li></ul></div>
+        <div><h3>Success</h3><ul class="wins"><li><b>3.19M+</b><span>views in 90 days</span></li><li><b>7,300+</b><span>new followers, taking the club past 11K</span></li></ul></div>
+      </div>
+      <div class="b sys"><h3>The Rule Book</h3><p>One look, one type system, and a template for every post type. City leads film their own runs. I turn them into reels that feel like the same team everywhere.</p></div>
+      <div class="b sys"><h3>What’s Next: POV: Third Culture Kid</h3><p>A mockumentary series built on the awkward moments every run club shares. Made to be sent to a friend.</p></div>
+      <p class="b note dim">Freelance, remote. July 2026 to present.</p>
     </section>
     <section class="s"><img class="b" src="media/rb-01.jpg" alt="TCK rule book, page 1" loading="lazy" width="2560" height="1428"></section>
     <section class="s"><img class="b" src="media/rb-02.jpg" alt="TCK rule book, page 2" loading="lazy" width="2560" height="1428"></section>
@@ -545,15 +586,15 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <button class="close" type="button">Close ×</button>
   <div class="count" aria-hidden="true"><span class="n">01</span> / 12</div>
   <div class="deck" tabindex="-1">
-    <section class="s intro">
+    <section class="s intro case">
+      <span class="b eb">EASTERN UNIVERSITY · CLASS VISITS</span>
       <h2 class="b">Class Visits</h2>
-      <span class="b dim">Admissions × College of Business &amp; Leadership, campus initiative</span>
-      <div class="b copy"><p class="goal"><span class="k">Why this was made</span>To get more prospective students to choose the business program, by letting them feel it before they decide. A campus tour sells the grounds; this sells the classroom.</p><p>Visitors sit in on a real class just before their tour, and success is measured by how many go on to enroll compared with tour-only visitors.</p></div>
-      <div class="b"><dl class="facts">
-          <dt>Role</dt><dd>Creator. Concept, strategy, stakeholder pitch and program design.</dd>
-          <dt>What I did</dt><dd>The insight, positioning and visitor funnel from tour sign-up to enrollment. The proposal, risk plan and pitch deck for Admissions and CBL. Session design, staffing and the professor rotation.</dd>
-          <dt>Status</dt><dd>Pitched November 2026. Pilot runs in Spring 2027.</dd>
-        </dl></div>
+      <div class="b cols">
+        <div><h3>Overview</h3><p>A campus tour sells the grounds. It doesn’t sell the classroom.</p><p>Class Visits lets prospective business students sit in on a real class before their tour, so they feel the program before they choose it.</p></div>
+        <div><h3>My role</h3><ul><li>Concept &amp; strategy</li><li>Stakeholder pitch</li><li>Program design</li><li>Measurement plan</li></ul></div>
+        <div><h3>Success</h3><ul class="wins"><li class="tx">Pitched to Admissions, November 2026</li><li class="tx">Pilot launching Spring 2027</li></ul></div>
+      </div>
+      <div class="b sys"><h3>Measured on Enrollment</h3><p>Success is judged by how many class visitors go on to enroll, compared with tour-only visitors.</p></div>
     </section>
     <section class="s"><img class="b" src="media/cv-01.jpg" alt="Class Visits case study, page 1" loading="lazy" width="2560" height="1440"></section>
     <section class="s"><img class="b" src="media/cv-02.jpg" alt="Class Visits case study, page 2" loading="lazy" width="2560" height="1440"></section>
@@ -573,15 +614,14 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <button class="close" type="button">Close ×</button>
   <div class="count" aria-hidden="true"><span class="n">01</span> / 09</div>
   <div class="deck" tabindex="-1">
-    <section class="s intro">
+    <section class="s intro case">
+      <span class="b eb">EASTERN UNIVERSITY × ATHLETICS · MAKING PLAYS OFF THE FIELD</span>
       <h2 class="b">Making Plays Off the Field</h2>
-      <span class="b dim">CBL × Athletics, alumni career panel</span>
-      <div class="b copy"><p class="goal"><span class="k">Why this was made</span>To show current students, especially athletes, that the habits that win games build careers too.</p><p>An alumni career panel, built with Athletics, puts Eastern alumni who competed in college sport in front of students to talk about how the game prepared them for work.</p></div>
-      <div class="b"><dl class="facts">
-          <dt>Role</dt><dd>Creative strategy, brand strategy and campaign strategy.</dd>
-          <dt>What I did</dt><dd>The concept and positioning. The event format and moderator questions. A speaker shortlist across sports and industries. An eight-week plan to fill the room, and a video and social rollout that pairs each alum’s playing days with where they are now.</dd>
-          <dt>Status</dt><dd>Planned for Spring 2027, date to be confirmed.</dd>
-        </dl></div>
+      <div class="b cols">
+        <div><h3>Overview</h3><p>The habits that win games also build careers. This alumni panel puts former college athletes in front of students to show how.</p></div>
+        <div><h3>My role</h3><ul><li>Concept &amp; positioning</li><li>Event design</li><li>Campaign &amp; social rollout</li></ul></div>
+        <div><h3>Success <span class="dim">(plan)</span></h3><ul class="wins"><li><b>8-week</b><span>plan to fill the room</span></li><li class="tx">Spring 2027, date to be confirmed</li></ul></div>
+      </div>
     </section>
     <section class="s"><img class="b" src="media/mp-01.jpg" alt="Making Plays Off the Field, page 1" loading="lazy" width="2560" height="1440"></section>
     <section class="s"><img class="b" src="media/mp-02.jpg" alt="Making Plays Off the Field, page 2" loading="lazy" width="2560" height="1440"></section>
