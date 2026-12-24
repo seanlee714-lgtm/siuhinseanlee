@@ -45,21 +45,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 .dim { color: var(--dim); }
 
-/* one page: bio top left, the work list and filters top right, the five projects in a row below */
+/* one page: bio top left, the work list and filters top right, the four projects in a row below */
 body { overflow-x: hidden; }
 body:has(dialog[open]) { overflow: hidden; }
 .one { min-height: 100svh; padding: max(18px, env(safe-area-inset-top, 0px)) max(var(--gut), env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px)) max(var(--gut), env(safe-area-inset-left, 0px)); }
 .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 1fr) auto auto; column-gap: var(--gap); align-items: start; font-size: clamp(.9rem, .95vw, 1.02rem); line-height: 1.35; }
 .bio { grid-column: 1; display: grid; gap: .8em; max-width: 40em; }
 .bio p { margin: 0; text-wrap: pretty; }
-.sel { grid-column: 3; display: grid; grid-template-columns: auto 1fr; gap: 0 .6em; }
+.sel { grid-column: 3; display: grid; grid-template-columns: auto minmax(0, 20em); gap: 0 .6em; }
+.sel li + li { margin-top: .55em; }
+.top .sel li button { white-space: normal; display: grid; }
+.sel li button .dim { font-size: .85em; }
 .flt { grid-column: 4; margin-left: clamp(24px, 4vw, 72px); display: grid; grid-template-columns: auto 1fr; gap: 0 .6em; }
 .top ul { margin: 0; padding: 0; list-style: none; }
 .top li button { padding: 0; white-space: nowrap; transition: color .2s; }
 .top li button:hover, .top li button.on { color: var(--dim); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--dim); }
 .u:hover { color: var(--dim); }
-.grid { margin-top: clamp(56px, 14vh, 160px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.grid { margin-top: clamp(56px, 14vh, 160px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
 .pj { display: grid; gap: 10px; padding: 0; transition: opacity .3s var(--ease); }
 .pj .im { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #f2f2f2; }
 .pj img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
@@ -246,44 +249,37 @@ dialog.site iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   <header class="top">
     <div class="bio">
       <p><a class="u" href="#front">Siu Hin Sean Lee</a> is a marketing strategist whose work focuses on brand strategy, consumer behavior and creative campaigns, carried from the first insight through to the activation on the ground.</p>
-      <p>Recent work includes Nike Campus, a shoe-rotation campaign and brand activation for Nike Running; a strategy to win back trust for David Protein; brand guidelines and campaigns for Third Culture Kid Run Club and HANA Performance; and student initiatives for the College of Business &amp; Leadership at Eastern University.</p>
+      <p>Recent work includes Nike Campus, a shoe-rotation campaign and brand activation for Nike Running; a strategy to win back trust for David Protein; brand identity and social content for Third Culture Kid Run Club; and the brand, campaigns and films for HANA Performance.</p>
       <p>BS Business Administration, Eastern University, expected May 2027.</p>
       <p class="ct"><span class="dim">Contact:</span> <a class="u" href="mailto:seanlee714@gmail.com">seanlee714@gmail.com</a>, <a class="u" href="mailto:siuhinsean.lee@eastern.edu">siuhinsean.lee@eastern.edu</a>, <a class="u" href="https://www.linkedin.com/in/sean-lee-9a9594276/" target="_blank" rel="noopener">LinkedIn</a>, <a class="u" href="media/Sean-Lee-CV.pdf" target="_blank" rel="noopener">CV</a></p>
     </div>
     <nav class="sel" aria-label="Selected work">
       <span class="dim">Selected Work:</span>
       <ul>
-        <li><button type="button" data-open="p-nike" data-p="p-nike" data-tags="strategy campaign activation">Nike Campus</button></li>
-        <li><button type="button" data-open="p-nike-site" data-p="p-nike" data-tags="campaign activation">Nike Campus, Website</button></li>
-        <li><button type="button" data-open="p-david" data-p="p-david" data-tags="strategy">David Protein</button></li>
-        <li><button type="button" data-open="p-tck-book" data-p="p-tck-book" data-tags="brand">TCK Run Club, Brand guideline</button></li>
-        <li><button type="button" data-open="p-tck" data-p="p-tck-book" data-tags="campaign">TCK Run Club, Campaigns</button></li>
-        <li><button type="button" data-open="p-cbl-visits" data-p="p-cbl-visits" data-tags="strategy campaign">CBL × Admissions</button></li>
-        <li><button type="button" data-open="p-cbl-plays" data-p="p-cbl-visits" data-tags="campaign">Making Plays Off the Field</button></li>
-        <li><button type="button" data-open="p-hana-guide" data-p="p-hana-guide" data-tags="brand">HANA Performance, Brand guideline</button></li>
-        <li><button type="button" data-open="p-hana" data-p="p-hana-guide" data-tags="campaign film">HANA Performance, Campaigns</button></li>
-        <li><button type="button" data-open="p-photo" data-p="p-photo" data-tags="photo">Visual Journal</button></li>
+        <li><button type="button" data-open="p-nike" data-p="p-nike" data-tags="campaign creative">Nike Campus<span class="dim">Campaign strategy, Creative strategy</span></button></li>
+        <li><button type="button" data-open="p-david" data-p="p-david" data-tags="consumer creative">David Protein<span class="dim">Consumer strategy, Creative strategy</span></button></li>
+        <li><button type="button" data-open="p-tck-book" data-p="p-tck-book" data-tags="brand social">Third Culture Kid Run Club<span class="dim">Brand identity, Social media, Digital content creation</span></button></li>
+        <li><button type="button" data-open="p-hana-guide" data-p="p-hana-guide" data-tags="brand campaign creative comms">HANA Performance<span class="dim">Brand identity, Campaign strategy, Creative strategy, Communication strategy</span></button></li>
       </ul>
     </nav>
     <nav class="flt" aria-label="Filter the work">
       <span class="dim">Filter:</span>
       <ul>
-        <li><button type="button" data-f="strategy">Strategy</button></li>
-        <li><button type="button" data-f="campaign">Campaigns</button></li>
+        <li><button type="button" data-f="campaign">Campaign strategy</button></li>
+        <li><button type="button" data-f="creative">Creative strategy</button></li>
+        <li><button type="button" data-f="consumer">Consumer strategy</button></li>
         <li><button type="button" data-f="brand">Brand identity</button></li>
-        <li><button type="button" data-f="activation">Activation</button></li>
-        <li><button type="button" data-f="film">Film</button></li>
-        <li><button type="button" data-f="photo">Photography</button></li>
+        <li><button type="button" data-f="social">Social &amp; digital content</button></li>
+        <li><button type="button" data-f="comms">Communication strategy</button></li>
       </ul>
     </nav>
   </header>
 
   <section class="grid" aria-label="Projects">
-    <button class="pj" type="button" data-open="p-nike" data-g="p-nike" data-tags="strategy campaign activation" data-name="Nike Campus"><span class="im"><img src="media/th/nk-01.webp" alt="" width="1000" height="563"></span><span class="cap"><span class="no">01</span><span class="nm">Nike Campus</span><span class="tg dim">Digital, Creative &amp; Brand activation</span></span></button>
-    <button class="pj" type="button" data-open="p-david" data-g="p-david" data-tags="strategy" data-name="David Protein"><span class="im"><img src="media/th/dv-01.webp" alt="" width="1000" height="563"></span><span class="cap"><span class="no">02</span><span class="nm">David Protein</span><span class="tg dim">Consumer behavior strategy</span></span></button>
-    <button class="pj" type="button" data-open="p-tck-book" data-g="p-tck-book" data-tags="brand campaign" data-name="Third Culture Kid Run Club"><span class="im"><img src="media/th/rb-01.webp" alt="" width="1000" height="558"></span><span class="cap"><span class="no">03</span><span class="nm">Third Culture Kid Run Club</span><span class="tg dim">Campaigns &amp; Brand guideline</span></span></button>
-    <button class="pj" type="button" data-open="p-cbl-visits" data-g="p-cbl-visits" data-tags="strategy campaign" data-name="College of Business & Leadership"><span class="im"><img src="media/th/cv-01.webp" alt="" width="1000" height="563"></span><span class="cap"><span class="no">04</span><span class="nm">College of Business &amp; Leadership</span><span class="tg dim">Campaigns &amp; Initiatives</span></span></button>
-    <button class="pj" type="button" data-open="p-hana-guide" data-g="p-hana-guide" data-tags="brand campaign film" data-name="HANA Performance"><span class="im"><img src="media/th/hana1.webp" alt="" width="1000" height="563"></span><span class="cap"><span class="no">05</span><span class="nm">HANA Performance</span><span class="tg dim">Campaigns &amp; Brand guideline</span></span></button>
+    <button class="pj" type="button" data-open="p-nike" data-g="p-nike" data-tags="campaign creative" data-name="Nike Campus"><span class="im"><img src="media/th/nk-01.webp" alt="" width="1000" height="563"></span><span class="cap"><span class="no">01</span><span class="nm">Nike Campus</span><span class="tg dim">Campaign strategy, Creative strategy</span></span></button>
+    <button class="pj" type="button" data-open="p-david" data-g="p-david" data-tags="consumer creative" data-name="David Protein"><span class="im"><img src="media/th/dv-01.webp" alt="" width="1000" height="563"></span><span class="cap"><span class="no">02</span><span class="nm">David Protein</span><span class="tg dim">Consumer strategy, Creative strategy</span></span></button>
+    <button class="pj" type="button" data-open="p-tck-book" data-g="p-tck-book" data-tags="brand social" data-name="Third Culture Kid Run Club"><span class="im"><img src="media/th/rb-01.webp" alt="" width="1000" height="558"></span><span class="cap"><span class="no">03</span><span class="nm">Third Culture Kid Run Club</span><span class="tg dim">Brand identity, Social media, Digital content creation</span></span></button>
+    <button class="pj" type="button" data-open="p-hana-guide" data-g="p-hana-guide" data-tags="brand campaign creative comms" data-name="HANA Performance"><span class="im"><img src="media/th/hana1.webp" alt="" width="1000" height="563"></span><span class="cap"><span class="no">04</span><span class="nm">HANA Performance</span><span class="tg dim">Brand identity, Campaign strategy, Creative strategy, Communication strategy</span></span></button>
   </section>
 </main>
 
