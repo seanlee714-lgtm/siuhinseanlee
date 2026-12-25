@@ -108,8 +108,8 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Nike Campus: choose the plan or the visual assets */
 .pick .pk { height: 100%; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; gap: clamp(14px, 2vh, 24px); padding: var(--pad) max(var(--gut), env(safe-area-inset-right, 0px)); }
-.pick .eb { font-size: .78rem; letter-spacing: .08em; }
-.pick h2 { margin: 0 0 clamp(8px, 2vh, 24px) -0.055em; font-size: clamp(2.2rem, 5.4vw, 5.6rem); line-height: 1; letter-spacing: -0.03em; }
+.pick h2 { margin: 0 0 0 -0.04em; font-size: clamp(2rem, 4.2vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.pick .lede { margin: 0 0 clamp(8px, 2vh, 24px); max-width: 52em; font-size: clamp(.95rem, 1.05vw, 1.1rem); line-height: 1.45; text-wrap: pretty; }
 .pko { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .pko button { display: grid; gap: 12px; padding: 0; }
 .pko .im { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #f2f2f2; }
@@ -292,8 +292,8 @@ dialog[open] { animation: fade .35s ease both; }
 <dialog class="proj pick" id="p-nike-pick" aria-label="Nike Campus">
   <button class="close" type="button">Close ×</button>
   <div class="pk">
-    <span class="dim eb">NIKE · MASTER YOUR ROTATION</span>
-    <h2>Nike Campus</h2>
+    <h2>Nike Campus: Master Your Rotation</h2>
+    <p class="lede">Nike Campus is a concept campaign inviting Austin’s run clubs to a two-day, ticketed weekend at UT Austin, built around one idea: no single shoe can do every run. The campaign borrows its look from Texas Americana as the rest of the world imagines it. Loud red, royal blue and mustard palettes, western slab type with heavy drop shadows, hand-painted script, and worn, paste-up textures, paired with motion-blurred runners caught mid-stride. The copy takes its cue from the sex-ed talk, with lines like “Shoe Education” and “It’s time we had the talk. About your shoes.” Rather than selling a single shoe, the campaign makes rotation a lesson runners take home, down to the runner passes and field logs they keep after the weekend.</p>
     <div class="pko">
       <button type="button" data-next="p-nike"><span class="im"><img src="media/th/nk-plan.webp" alt="" loading="lazy" width="1000" height="563"></span><span class="cap"><span class="no">01</span><span class="nm">The campaign plan</span><span class="dim">Strategy, customer journey, channels and budget. 33 pages.</span></span></button>
       <button type="button" data-next="p-nike-assets"><span class="im"><img src="media/th/nk-assets.webp" alt="" loading="lazy" width="1000" height="750"></span><span class="cap"><span class="no">02</span><span class="nm">The visual assets</span><span class="dim">Posters, wild postings, transit and a billboard. 15 images.</span></span></button>
